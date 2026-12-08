@@ -41,6 +41,8 @@ class HomeScreen extends ConsumerWidget {
     }
     showModalBottomSheet(
       context: contextPantalla,
+      isScrollControlled: true,
+      constraints: BoxConstraints(maxHeight: MediaQuery.of(contextPantalla).size.height * 0.85),
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
@@ -70,6 +72,11 @@ class HomeScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
                 ...disponibles.map((sub) {
                   return ListTile(
                     leading: Icon(sub.icono, color: modulo.color),
@@ -83,6 +90,10 @@ class HomeScreen extends ConsumerWidget {
                     },
                   );
                 }),
+                      ],
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
